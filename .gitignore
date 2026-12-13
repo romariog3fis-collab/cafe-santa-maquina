@@ -1,0 +1,22 @@
+# Raw scraping/extraction artifacts
+audit_cardapio.js
+check_features.js
+extract_cardapio.js
+extract_insta.js
+extract_real_photos.js
+find_guru_imgs.js
+list_all_items.js
+parse_guru_details.js
+parse_instagram.js
+parse_menu.js
+instagram_raw.html
+jardins_guru.html
+raw_cardapio.html
+restaurantguru.html
+parsed_cardapio.json
+cardapio_completo.txt
+CONTINUE.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db

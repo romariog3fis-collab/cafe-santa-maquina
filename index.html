@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ede7d7" />
+  <title>CAFÉ SANTA MÁQUINA — Garagem, Torra & Café por Agendamento</title>
+  <meta name="description" content="Café especial por agendamento da Santa Máquina em Fortaleza. Degustações guiadas, métodos manuais, cultura biker local e arquitetura artesanal sob reserva." />
+
+  <!-- Google Fonts: Santa Máquina (Bebas Neue, Fraunces, Instrument Sans, JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Lenis Smooth Scroll & GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — SANTA MÁQUINA (Canvas, Leather & Charcoal)
+       ========================================================================== */
+    :root {
+      --bg: #ede7d7;               /* Areia das Dunas / Canvas */
+      --bg-alt: #f5f0e3;           /* Linho suave */
+      --surface: #ffffff;          /* Branco puro para console e cards */
+      --surface-subtle: #f9f7f2;   /* Superfície quente */
+      --ink: #171513;              /* Grafite / Carvão de Garagem */
+      --ink-inverted: #f8f6f1;     /* Osso */
+      --muted: #6e675f;            /* Poeira de Estrada */
+      --muted-light: #948b81;
+
+      --accent: #8c5a2b;           /* Couro Saddle Tan */
+      --accent-hover: #73471f;     /* Couro escovado */
+      --accent-soft: rgba(140, 90, 43, 0.10);
+      --terracotta: #7a3e1d;       /* Marrom Café */
+      --gold: #fdc656;             /* Amarelo Sol / Farol */
+      --oxblood: #5c1d1d;          /* Bordô Avenida da Saudade */
+
+      --emerald: #059669;          /* Disponibilidade & WhatsApp CTA */
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;            /* Destaque Mais Escolhido */
+      --amber-bg: #fffbeb;
+      --purple: #7c3aed;           /* Badge Exclusivo */
+      --purple-bg: #ede9fe;
+
+      --line: rgba(23, 21, 19, 0.10);
+      --line-strong: rgba(140, 90, 43, 0.38);
+      --shadow-sm: 0 2px 8px rgba(23, 21, 19, 0.05);
+      --shadow-md: 0 10px 28px rgba(23, 21, 19, 0.08);
+      --shadow-lg: 0 20px 50px rgba(23, 21, 19, 0.16);
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    /* ==========================================================================
+       2. TOP BAR STICKY (Padrão Sistema de Agendamento + Marca Santa Máquina)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(237, 231, 215, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--ink);
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 5px;
+    }
+
+    .brand-monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: invert(1) brightness(1.1);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title strong {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .brand-title span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.6);
+      animation: pulse-ring 2.2s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    .btn-my-bookings {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-my-bookings:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .bookings-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       3. HERO EDITORIAL SANTA MÁQUINA (Garagem, Moto & Xícara com Vapor)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vh, 56px) clamp(16px, 3vw, 32px) clamp(36px, 6vh, 64px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .hero__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero__titulo {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7vw, 6.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero__titulo em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: none;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__desc {
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--ink-inverted);
+      font-weight: 600;
+      font-size: 0.96rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.25s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero__specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .hero__specs span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero__specs i {
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* Visual Composite Card (Foto Santa Máquina + Portal Vídeo Xícara) */
+    .hero__visual {
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(23, 21, 19, 0.14);
+      background: var(--ink);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06);
+    }
+
+    .hero-photo-caption {
+      position: absolute;
+      inset: auto 14px 14px 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(23, 21, 19, 0.82);
+      backdrop-filter: blur(8px);
+      color: var(--ink-inverted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .hero-bottom-pair {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .hero-video-portal {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 170px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+      background: var(--ink);
+    }
+
+    .hero-video-portal video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 32% 58%;
+    }
+
+    .hero-video-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(237, 231, 215, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-seal-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-seal-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 8px;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-seal-card span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       4. CONSOLE DE AGENDAMENTO (Réplica fiel da UX do Sistema de Aulas)
+       ========================================================================== */
+    .booking-section {
+      position: relative;
+      padding: clamp(32px, 5vh, 64px) clamp(16px, 3vw, 32px);
+      background-color: var(--bg-alt);
+      background-image:
+        linear-gradient(to right, rgba(23, 21, 19, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 21, 19, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .booking-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .console-header {
+      margin-bottom: 24px;
+    }
+
+    .console-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-instant {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .console-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .console-header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Unified White Card Console */
+    .console-card {
+      background: var(--surface);
+      border: 1px solid rgba(23, 21, 19, 0.12);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .console-step {
+      padding: clamp(20px, 3vw, 32px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .console-step:last-child {
+      border-bottom: none;
+    }
+
+    .step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .step-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .step-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Step 01: 3-Column Tier Grid */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .tier-card {
+      position: relative;
+      text-align: left;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.22s var(--ease);
+    }
+
+    .tier-card:hover {
+      border-color: rgba(140, 90, 43, 0.45);
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    .tier-card.active {
+      border: 2px solid var(--accent);
+      background: #fffaf3;
+      box-shadow: 0 8px 24px rgba(140, 90, 43, 0.14);
+    }
+
+    .tier-card__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-duration {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .tier-card.active .tier-duration {
+      color: var(--accent);
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tier-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tier-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .tier-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(23, 21, 19, 0.12);
+    }
+
+    .tier-pkg {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .tier-popular {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: #b45309;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Step 02: Calendar & Slots 2-Column Split */
+    .schedule-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calendar-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      background: var(--surface-subtle);
+    }
+
+    .calendar-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .calendar-month {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: capitalize;
+    }
+
+    .calendar-helper {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .calendar-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .cal-nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day {
+      position: relative;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: all 0.18s var(--ease);
+    }
+
+    .cal-day:hover:not(:disabled):not(.selected) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cal-day.available::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 2px;
+    }
+
+    .cal-day.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(140, 90, 43, 0.3);
+    }
+
+    .cal-day.selected::after {
+      background: #fff;
+    }
+
+    .cal-day:disabled {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted-light);
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .cal-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-open {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+
+    .dot-closed {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted-light);
+      opacity: 0.5;
+    }
+
+    /* Right Column: Time Slots + Ambiente + Summary */
+    .slots-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slots-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slots-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slots-title i {
+      color: var(--accent);
+    }
+
+    .slots-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .vagas-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .slot-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.2s var(--ease);
+    }
+
+    .slot-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slot-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(140, 90, 43, 0.28);
+    }
+
+    .slot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .slot-btn.selected .slot-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Ambiente / Format Selector */
+    .format-box {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .format-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .exclusive-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--purple-bg);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: #5b21b6;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .format-card {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-subtle);
+      transition: all 0.2s var(--ease);
+    }
+
+    .format-card:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .format-card.active {
+      border: 2px solid var(--accent);
+      background: #fffaf3;
+    }
+
+    .format-card:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: #f3f4f6;
+    }
+
+    .format-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .format-card__desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .badge-unavail {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #e5e7eb;
+      color: #4b5563;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    /* Pre-Selected Summary Box */
+    .pre-summary {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #fffaf3;
+      border: 1.5px solid rgba(140, 90, 43, 0.35);
+    }
+
+    .pre-summary__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(140, 90, 43, 0.25);
+    }
+
+    .pre-summary__head span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .pre-summary__head strong {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .pre-summary__rows {
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .pre-summary__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pre-summary__row span {
+      color: var(--muted);
+    }
+
+    .pre-summary__row strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .btn-proceed {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(140, 90, 43, 0.25);
+      transition: all 0.22s var(--ease);
+    }
+
+    .btn-proceed:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       5. CULTURA SANTA MÁQUINA & CARDÁPIO DA GARAGEM
+       ========================================================================== */
+    .story-band {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(44px, 7vh, 80px) clamp(16px, 3vw, 32px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .story-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .story-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+    }
+
+    .story-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 0.95;
+      margin: 10px 0 14px;
+    }
+
+    .story-copy h3 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent);
+      text-transform: none;
+    }
+
+    .story-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Menu Sticky Nav & Sections */
+    .nav {
+      position: sticky;
+      top: 67px;
+      z-index: 800;
+      background: rgba(237, 231, 215, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav__lista {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav__lista::-webkit-scrollbar { display: none; }
+
+    .nav a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav a.ativo, .nav a:hover {
+      background: var(--ink);
+      color: var(--ink-inverted);
+    }
+
+    .nav__busca-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cardapio {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 32px) 64px;
+    }
+
+    .secao {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(24px, 4vw, 56px);
+      padding: clamp(44px, 6vh, 72px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .secao__cab h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4vw, 3.2rem);
+      line-height: 0.95;
+      margin: 8px 0 10px;
+    }
+
+    .secao__cab h2 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent);
+      text-transform: none;
+    }
+
+    .secao__cab p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .secao__video-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 220px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+      background: var(--ink);
+    }
+
+    .secao__video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .secao__video-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(23, 21, 19, 0.82);
+      color: var(--ink-inverted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .itens {
+      display: grid;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .item:last-child { border-bottom: none; }
+
+    .item__nome {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item__desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .item__right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .item__preco {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .btn-pref {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      transition: all 0.2s;
+    }
+
+    .btn-pref:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(23, 21, 19, 0.07);
+      color: var(--muted);
+    }
+
+    .tag.casa {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       6. RODAPÉ SANTA MÁQUINA
+       ========================================================================== */
+    .rodape {
+      background: var(--ink);
+      color: var(--ink-inverted);
+      padding: clamp(44px, 7vh, 72px) clamp(16px, 3vw, 32px);
+    }
+
+    .rodape__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .rodape h4 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .rodape p, .rodape li {
+      color: rgba(248, 246, 241, 0.75);
+      font-size: 0.9rem;
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .rodape__copy {
+      max-width: 1280px;
+      margin: 32px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(248, 246, 241, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(248, 246, 241, 0.55);
+    }
+
+    /* ==========================================================================
+       7. MODAL DE PRÉ-RESERVA (Step 03 — Fiel ao Sistema de Aulas)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(23, 21, 19, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.28s var(--ease);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .modal-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .strip-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .strip-item strong {
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .plan-card {
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-subtle);
+      transition: all 0.2s;
+    }
+
+    .plan-card.active {
+      border: 2px solid var(--accent);
+      background: #fffaf3;
+    }
+
+    .plan-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .plan-card__sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .policy-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fffaf3;
+      border: 1px solid rgba(140, 90, 43, 0.28);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .policy-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .policy-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+      color: var(--muted);
+    }
+
+    .autofill-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      font-size: 0.78rem;
+      color: #065f46;
+    }
+
+    .autofill-banner button {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .form-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(23, 21, 19, 0.18);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .check-row input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-cancel {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .btn-whatsapp {
+      flex: 1;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+      transition: background 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      background: #047857;
+    }
+
+    /* Search Modal */
+    .search-results {
+      max-height: 360px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+    }
+
+    .search-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--ink-inverted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show { display: flex; }
+
+    /* ==========================================================================
+       8. RESPONSIVIDADE MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+      .schedule-split {
+        grid-template-columns: 1fr;
+      }
+      .story-band {
+        grid-template-columns: 1fr;
+      }
+      .secao {
+        grid-template-columns: 1fr;
+      }
+      .rodape__inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .status-pill {
+        display: none;
+      }
+      .hero-bottom-pair {
+        grid-template-columns: 1fr;
+      }
+      .slots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .format-grid, .plan-grid, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modal-footer {
+        flex-direction: column-reverse;
+      }
+      .btn-cancel, .btn-whatsapp {
+        width: 100%;
+      }
+      .nav__busca-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== TOP BAR STICKY ===================== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#topo" class="brand-lockup">
+        <div class="brand-monogram">
+          <img src="assets/santa-maquina/logo_preto.png" alt="Monograma Santa Máquina" />
+        </div>
+        <div class="brand-title">
+          <strong>CAFÉ SANTA MÁQUINA</strong>
+          <span>Garagem, Torra &amp; Café por Agendamento · ESTD. 2019</span>
+        </div>
+      </a>
+
+      <div class="topbar__right">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          AGENDA ABERTA 2026 · FORTALEZA (UTC-3)
+        </div>
+        <button type="button" class="btn-my-bookings" id="openMyBookings">
+          <i class="ph ph-calendar-check"></i>
+          <span>Minhas Reservas</span>
+          <span class="bookings-count" id="bookingsCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO EDITORIAL ===================== -->
+  <section class="hero" id="topo">
+    <div>
+      <div class="hero__meta">
+        <span>03°43'S 38°32'W</span>
+        <span>·</span>
+        <span>ATENDIMENTO EXCLUSIVO SOB RESERVA</span>
+      </div>
+      <h1 class="hero__titulo">
+        Café sem <em>pressa,</em><br />
+        na garagem.
+      </h1>
+      <p class="hero__desc">
+        O ponto de encontro da cultura biker cearense agora com experiências de café especial por agendamento. Reserve seu horário no balcão de métodos ou no jardim, prove torras em pequenos lotes e viva a atmosfera Santa Máquina.
+      </p>
+      <div class="hero__actions">
+        <a href="#console-agendamento" class="btn-primary">
+          Agendar Experiência
+          <i class="ph ph-arrow-down-right"></i>
+        </a>
+        <a href="#cardapio" class="btn-secondary">
+          <i class="ph ph-coffee"></i>
+          Ver Cardápio da Casa
+        </a>
+      </div>
+      <div class="hero__specs">
+        <span><i class="ph ph-clock"></i> Sessões de 45, 90 ou 120 min</span>
+        <span><i class="ph ph-motorcycle"></i> Estacionamento Biker Interno</span>
+        <span><i class="ph ph-coffee-bean"></i> Grãos Especiais &amp; Torra Local</span>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero-photo-frame">
+        <img src="assets/santa-maquina/hero_bg.jpg" alt="Cultura Biker Local — Santa Máquina" />
+        <div class="hero-photo-caption">
+          <span>SANTA MÁQUINA · CUSTOM LIFESTYLE</span>
+          <span>FORTALEZA · CE</span>
+        </div>
+      </div>
+
+      <div class="hero-bottom-pair">
+        <div class="hero-video-portal" id="heroVideoPortal">
+          <video id="heroVideo" src="assets/videos/hero_steaming_cup.mp4" poster="assets/videos/frame_hero_cup.jpg" autoplay muted loop playsinline></video>
+          <div class="hero-video-badge">
+            <span><i class="ph ph-fire" style="color: var(--accent);"></i> Extração na Hora</span>
+            <small style="opacity: 0.72;">Sob Agendamento</small>
+          </div>
+        </div>
+        <div class="hero-seal-card">
+          <img src="assets/santa-maquina/logo_selo_offroad.jpg" alt="Selo Santa Máquina Off-Road Lifestyle" />
+          <span>Sertão ao Mar<br />Café &amp; Garagem</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONSOLE DE AGENDAMENTO ===================== -->
+  <section class="booking-section" id="console-agendamento">
+    <div class="booking-container">
+      <div class="console-header">
+        <div class="console-badges">
+          <span class="badge-num">AGENDA</span>
+          <span class="badge-live"><span class="pulse-dot"></span> DISPONIBILIDADE REAL</span>
+          <span class="badge-instant">· Atualização Instantânea</span>
+        </div>
+        <h2>Consulte a Agenda &amp; Reserve sua Experiência</h2>
+        <p>Escolha a duração da degustação, selecione o dia e horário no calendário, defina o ambiente e conclua sua pré-reserva.</p>
+      </div>
+
+      <div class="console-card">
+        <!-- STEP 01: EXPERIÊNCIA & DURAÇÃO -->
+        <div class="console-step">
+          <div class="step-bar">
+            <div class="step-bar__left">
+              <span class="step-badge">01</span>
+              <span class="step-label">EXPERIÊNCIA &amp; DURAÇÃO NA GARAGEM</span>
+            </div>
+            <span class="step-note">Sessão avulsa ou Passaporte 4 Visitas (30 dias)</span>
+          </div>
+
+          <div class="tier-grid" id="tierGrid"></div>
+        </div>
+
+        <!-- STEP 02: CALENDÁRIO & HORÁRIOS -->
+        <div class="console-step">
+          <div class="step-bar">
+            <div class="step-bar__left">
+              <span class="step-badge">02</span>
+              <span class="step-label">SELECIONE O DIA NO CALENDÁRIO &amp; ESCOLHA O HORÁRIO</span>
+            </div>
+            <span class="step-note">Fuso: America/Fortaleza (UTC-3)</span>
+          </div>
+
+          <div class="schedule-split">
+            <!-- Coluna Esquerda: Calendário -->
+            <div class="calendar-card">
+              <div class="calendar-head">
+                <div>
+                  <div class="calendar-month" id="calMonthLabel">Dezembro de 2026</div>
+                  <div class="calendar-helper">Datas apagadas estão fechadas ou lotadas</div>
+                </div>
+                <div class="calendar-nav">
+                  <button type="button" class="cal-nav-btn" id="calPrev" aria-label="Mês anterior">
+                    <i class="ph ph-caret-left"></i>
+                  </button>
+                  <button type="button" class="cal-nav-btn" id="calNext" aria-label="Próximo mês">
+                    <i class="ph ph-caret-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cal-weekdays">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+
+              <div class="cal-legend">
+                <span><i class="dot-open"></i> Data com vagas</span>
+                <span><i class="dot-closed"></i> Indisponível / Segunda (Fechado)</span>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Horários + Ambiente + Resumo -->
+            <div class="slots-panel">
+              <div class="slots-header">
+                <div>
+                  <div class="slots-title">
+                    <i class="ph ph-clock"></i>
+                    <span id="slotsDateTitle">Horários Livres</span>
+                  </div>
+                  <div class="slots-sub" id="slotsSubLabel">Experiência selecionada</div>
+                </div>
+                <span class="vagas-pill" id="vagasPill">0 VAGAS</span>
+              </div>
+
+              <div class="slots-grid" id="slotsGrid"></div>
+
+              <!-- Seletor de Ambiente (aparece ao escolher horário) -->
+              <div class="format-box" id="formatBox" style="display: none;">
+                <span class="format-label">AMBIENTE DA GARAGEM: ONDE DESEJA SER RECEBIDO?</span>
+                <div class="exclusive-banner" id="exclusiveBanner" style="display: none;">
+                  <i class="ph ph-sparkle" style="font-size: 1.1rem; flex-shrink: 0;"></i>
+                  <span id="exclusiveText"></span>
+                </div>
+                <div class="format-grid" id="formatGrid"></div>
+              </div>
+
+              <!-- Resumo Pré-Selecionado -->
+              <div class="pre-summary" id="preSummary" style="display: none;">
+                <div class="pre-summary__head">
+                  <span>HORÁRIO PRÉ-SELECIONADO</span>
+                  <strong id="summaryPrice">R$ 95</strong>
+                </div>
+                <div class="pre-summary__rows">
+                  <div class="pre-summary__row">
+                    <span>Data &amp; Início</span>
+                    <strong id="summaryDateTime">—</strong>
+                  </div>
+                  <div class="pre-summary__row">
+                    <span>Experiência</span>
+                    <strong id="summaryTier">—</strong>
+                  </div>
+                  <div class="pre-summary__row">
+                    <span>Ambiente</span>
+                    <strong id="summaryEnv">—</strong>
+                  </div>
+                </div>
+                <button type="button" class="btn-proceed" id="btnProceed">
+                  Prosseguir para o Formulário de Reserva
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CULTURA & GARAGEM ===================== -->
+  <section class="story-band">
+    <div class="story-gallery">
+      <div class="story-photo">
+        <img src="assets/santa-maquina/netim_lifestyle.jpg" alt="Santa Máquina Custom Lifestyle Fortaleza" />
+      </div>
+      <div class="story-photo" style="margin-top: 24px;">
+        <img src="assets/santa-maquina/local_lifestyle.jpg" alt="Cultura Biker Local Santa Máquina" />
+      </div>
+    </div>
+    <div class="story-copy">
+      <span class="hero__meta" style="margin-bottom: 6px;">ESTD. 2019 · CULTURA BIKER LOCAL</span>
+      <h3>Entre o <em>sertão, a oficina</em> e a xícara perfeita.</h3>
+      <p>
+        Na Santa Máquina, cada visita é tratada como uma parada programada na estrada: sem filas, sem barulho apressado. Você agenda seu horário, estaciona sua moto no pátio interno e acompanha a extração manual ao vivo.
+      </p>
+      <p>
+        Abaixo você confere os itens disponíveis no nosso cardápio da casa para incluir nas preferências da sua reserva.
+      </p>
+      <a href="#console-agendamento" class="btn-secondary">
+        <i class="ph ph-calendar-plus"></i>
+        Escolher Horário na Agenda
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== NAVEGAÇÃO DO CARDÁPIO ===================== -->
+  <nav class="nav" id="cardapio">
+    <div class="nav__inner">
+      <ul class="nav__lista" id="nav-lista"></ul>
+      <button type="button" class="nav__busca-btn" id="openSearchBtn">
+        <i class="ph ph-magnifying-glass"></i>
+        <span class="nav__busca-text">Buscar no cardápio</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== SEÇÕES DO CARDÁPIO ===================== -->
+  <main class="cardapio" id="secoes"></main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="rodape__inner">
+      <div>
+        <h4>CAFÉ SANTA MÁQUINA</h4>
+        <p>Custom Lifestyle, torra artesanal e café especial por agendamento em Fortaleza.</p>
+        <p style="margin-top: 10px; font-family: var(--font-mono); font-size: 0.78rem;">03°43'S 38°32'W · Terra da Luz</p>
+      </div>
+      <div>
+        <strong style="display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold);">HORÁRIOS POR RESERVA</strong>
+        <ul>
+          <li>Terça a Domingo: 09h00 – 20h30</li>
+          <li>Segunda-feira: Manutenção &amp; Torra</li>
+          <li>Fuso: America/Fortaleza (UTC-3)</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold);">CONTATO &amp; GARAGEM</strong>
+        <ul>
+          <li>Atendimento exclusivo mediante agendamento</li>
+          <li>WhatsApp: (85) 8844-9780</li>
+          <li>Instagram: @santamaquina</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape__copy">
+      <span>© 2026 CAFÉ SANTA MÁQUINA · ESTD. 2019</span>
+      <span>CULTURA BIKER LOCAL · FORTALEZA - CE</span>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL STEP 03: FORMULÁRIO DE PRÉ-RESERVA ===================== -->
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">Pré-Reserva</span>
+          <h3>Preencha os Dados para o Agendamento</h3>
+          <p>O horário selecionado ficará pré-bloqueado e confirmaremos sua mesa na garagem pelo WhatsApp.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeBookingModal" aria-label="Fechar">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+
+      <div class="modal-strip">
+        <div class="strip-item">
+          <span>DATA</span>
+          <strong id="mDate">—</strong>
+        </div>
+        <div class="strip-item">
+          <span>HORÁRIO</span>
+          <strong id="mTime">—</strong>
+        </div>
+        <div class="strip-item">
+          <span>AMBIENTE</span>
+          <strong id="mEnv">—</strong>
+        </div>
+        <div class="strip-item">
+          <span>VALOR</span>
+          <strong id="mPrice">—</strong>
+        </div>
+      </div>
+
+      <form class="modal-body" id="bookingForm">
+        <!-- Plano de Contratação -->
+        <div>
+          <span class="format-label">PLANO DE AGENDAMENTO:</span>
+          <div class="plan-grid" id="planGrid"></div>
+        </div>
+
+        <!-- Política Dinâmica -->
+        <div class="policy-box" id="policyBox"></div>
+
+        <!-- Banner Auto-fill LocalStorage -->
+        <div class="autofill-banner" id="autofillBanner" style="display: none;">
+          <span><i class="ph ph-check-circle"></i> Dados carregados automaticamente do seu último agendamento.</span>
+          <button type="button" id="clearSavedUser">Limpar dados</button>
+        </div>
+
+        <!-- 1. Dados do Visitante -->
+        <div class="form-section-title">1. DADOS DO VISITANTE</div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="guestName">NOME COMPLETO *</label>
+            <input type="text" id="guestName" required placeholder="Ex: João Pedro Albuquerque" />
+          </div>
+          <div class="field">
+            <label for="guestEmail">E-MAIL (OPCIONAL)</label>
+            <input type="email" id="guestEmail" placeholder="voce@email.com" />
+          </div>
+          <div class="field">
+            <label for="guestPeople">QUANTIDADE DE PESSOAS *</label>
+            <select id="guestPeople" required>
+              <option value="1 pessoa">1 pessoa (Individual)</option>
+              <option value="2 pessoas" selected>2 pessoas (Dupla)</option>
+              <option value="3 a 4 pessoas">3 a 4 pessoas (Mesa)</option>
+              <option value="Grupo Biker (5+ pessoas)">Grupo Biker (5+ pessoas)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guestMoto">MOTO / MOTOCLUBE (OPCIONAL)</label>
+            <input type="text" id="guestMoto" placeholder="Ex: Royal Enfield Interceptor / Sem moto" />
+          </div>
+          <div class="field">
+            <label for="guestWhatsapp">SEU WHATSAPP *</label>
+            <input type="tel" id="guestWhatsapp" required placeholder="(85) 99999-9999" maxlength="15" />
+          </div>
+        </div>
+
+        <!-- 2. Preferências & Cardápio -->
+        <div class="form-section-title">2. PREFERÊNCIAS DE CAFÉ &amp; OCASIÃO</div>
+        <div class="field">
+          <label for="guestNotes">PREFERÊNCIAS, RESTRIÇÕES OU ITENS DO CARDÁPIO (OPCIONAL)</label>
+          <textarea id="guestNotes" rows="3" placeholder="Ex: Prefiro V60 com notas cítricas, leite vegetal de aveia ou comemorando aniversário..."></textarea>
+        </div>
+
+        <!-- Consentimentos -->
+        <div style="display: grid; gap: 10px;">
+          <label class="check-row">
+            <input type="checkbox" id="checkLgpd" required />
+            <span>Li e concordo com a política de agendamento e privacidade (LGPD) do Café Santa Máquina para confirmação da reserva.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="checkWaOptIn" checked />
+            <span>(Opcional) Desejo receber confirmações, lembretes de horário e novidades de torra pelo WhatsApp.</span>
+          </label>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" id="cancelBookingModal">Cancelar</button>
+        <button type="submit" form="bookingForm" class="btn-whatsapp" id="submitBookingBtn">
+          <i class="ph ph-whatsapp-logo" style="font-size: 1.2rem;"></i>
+          <span id="submitBtnText">Concluir Reserva no WhatsApp →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL MINHAS RESERVAS ===================== -->
+  <div class="modal-overlay" id="myBookingsModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 560px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">Histórico Local</span>
+          <h3>Minhas Reservas na Garagem</h3>
+          <p>Acompanhe seus horários pré-agendados no Café Santa Máquina.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeMyBookings">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="myBookingsBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL DE BUSCA NO CARDÁPIO ===================== -->
+  <div class="modal-overlay" id="searchModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 540px;">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">Cardápio da Casa</span>
+          <h3>Buscar Bebidas &amp; Acompanhamentos</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeSearchModal">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <input type="text" id="searchInput" placeholder="Digite café, V60, cold brew, croissant..." />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Confirmação -->
+  <div class="toast" id="toast">
+    <i class="ph ph-check-circle" style="color: var(--gold); font-size: 1.2rem;"></i>
+    <span id="toastMsg">Reserva registrada!</span>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    /* ==========================================================================
+       1. DADOS DE EXPERIÊNCIAS & HORÁRIOS (Réplica do Sistema de Agendamento)
+       ========================================================================== */
+    const EXPERIENCIAS = [
+      {
+        id: "exp-45",
+        duracao: "45 minutos",
+        minutos: 45,
+        preco: 55,
+        titulo: "Pit Stop Clássico & Espresso",
+        desc: "Degustação guiada de 2 métodos (Espresso da Casa + Coado do dia) com croissant francês amanteigado.",
+        pkgPreco: 180,
+        pkgQtd: 4,
+        popular: false
+      },
+      {
+        id: "exp-90",
+        duracao: "90 minutos",
+        minutos: 90,
+        preco: 95,
+        titulo: "Experiência Garagem & Métodos",
+        desc: "Prova comparativa de 3 origens especiais (V60, Prensa e Cold Brew), pão de queijo na chapa e tour pela garagem.",
+        pkgPreco: 320,
+        pkgQtd: 4,
+        popular: true
+      },
+      {
+        id: "exp-120",
+        duracao: "120 minutos",
+        minutos: 120,
+        preco: 145,
+        titulo: "Imersão Sensorial & Torra",
+        desc: "Sessão privada com o barista: cupping guiado, harmonização doce/salgada + pacote 250g de grãos Santa Máquina.",
+        pkgPreco: 490,
+        pkgQtd: 4,
+        popular: false
+      }
+    ];
+
+    const AMBIENTES = [
+      {
+        id: "balcao",
+        nome: "Balcão de Métodos (Garagem)",
+        desc: "Frente ao barista, extração comentada e aroma da torra artesanal.",
+        icon: "ph-coffee"
+      },
+      {
+        id: "jardim",
+        nome: "Jardim & Pátio Biker",
+        desc: "Área externa arborizada, ideal para grupos e motos estacionadas à vista.",
+        icon: "ph-motorcycle"
+      }
+    ];
+
+    // Horários com suporte a exclusividade por ambiente (como o ONLINE no sistema de aulas)
+    const HORARIOS_BASE = [
+      { hora: "09:00", exclusivo: null, badge: null },
+      { hora: "10:30", exclusivo: null, badge: null },
+      { hora: "14:00", exclusivo: null, badge: null },
+      { hora: "15:30", exclusivo: null, badge: null },
+      { hora: "17:00", exclusivo: "jardim", badge: "PÔR DO SOL" },
+      { hora: "19:00", exclusivo: "balcao", badge: "GARAGEM" }
+    ];
+
+    const CARDAPIO = [
+      {
+        id: "cafes",
+        titulo: "Cafés",
+        destaque: "de espresso",
+        texto: "Torra média artesanal em pequenos lotes, notas de chocolate amargo, rapadura e caramelo.",
+        videoSrc: "assets/videos/latte_art.mp4",
+        videoLabel: "Vaporização & Latte Art",
+        itens: [
+          { id: "esp-01", nome: "Espresso Santa Máquina", desc: "Curto e encorpado com crema densa, 35 ml.", preco: 9.00, tags: ["casa"] },
+          { id: "esp-02", nome: "Cappuccino Italiano Clássico", desc: "Espresso duplo, leite vaporizado e microespuma sedosa.", preco: 16.00, tags: ["casa"] },
+          { id: "esp-03", nome: "Flat White da Garagem", desc: "Dose dupla intensa com textura extra fina.", preco: 17.50 },
+          { id: "esp-04", nome: "Latte Caramelo Salgado", desc: "Camadas de leite, espresso e caramelo toffee artesanal.", preco: 18.50 },
+          { id: "esp-05", nome: "Mocha Chocolate 70%", desc: "Espresso, ganache de chocolate meio amargo e cacau.", preco: 19.50 }
+        ]
+      },
+      {
+        id: "filtrados",
+        titulo: "Métodos",
+        destaque: "sem pressa",
+        texto: "Extrações manuais feitas na sua frente para ressaltar doçura natural e acidez equilibrada.",
+        videoSrc: "assets/videos/espresso_cup.mp4",
+        videoLabel: "Extração Manual ao Vivo",
+        itens: [
+          { id: "flt-01", nome: "V60 — Hario Japonês", desc: "Xícara limpa, notas florais e cítricas vibrantes (250 ml).", preco: 18.00, tags: ["casa"] },
+          { id: "flt-02", nome: "Prensa Francesa (French Press)", desc: "Infusão encorpada preservando os óleos naturais (serve 2).", preco: 22.00 },
+          { id: "flt-03", nome: "Aeropress", desc: "Extração limpa, aveludada e doce sob pressão manual.", preco: 17.50 },
+          { id: "flt-04", nome: "Coado no Pano (Sertão)", desc: "Afeto nordestino coado na hora com grão especial.", preco: 11.00, tags: ["casa"] }
+        ]
+      },
+      {
+        id: "gelados",
+        titulo: "Gelados",
+        destaque: "para Fortaleza",
+        texto: "Infusões a frio de 18 horas e combinações cítricas pensadas para o calor da Terra da Luz.",
+        videoSrc: "assets/videos/cold_brew.mp4",
+        videoLabel: "Cold Brew & Gelo",
+        itens: [
+          { id: "gel-01", nome: "Cold Brew Puro (18h)", desc: "Extração lenta a frio, zero amargor e finalização achocolatada.", preco: 17.00, tags: ["casa"] },
+          { id: "gel-02", nome: "Cold Brew Tônica & Limão", desc: "Cold brew aromático, tônica artesanal e limão siciliano.", preco: 20.00, tags: ["casa"] },
+          { id: "gel-03", nome: "Iced Latte Baunilha", desc: "Espresso gelado com leite cremoso e fava natural.", preco: 18.00 },
+          { id: "gel-04", nome: "Affogato Santa Máquina", desc: "Gelato de creme artesanal afogado em espresso quente.", preco: 21.00 }
+        ]
+      },
+      {
+        id: "garagem",
+        titulo: "Croissants &",
+        destaque: "forno",
+        texto: "Folhados na manteiga e receitas salgadas perfeitas para acompanhar sua degustação.",
+        itens: [
+          { id: "for-01", nome: "Croissant Clássico Francês", desc: "Massa folhada crocante de fermentação lenta.", preco: 16.00, tags: ["casa"] },
+          { id: "for-02", nome: "Croissant de Amêndoas", desc: "Recheado e coberto com creme frangipane tostado.", preco: 20.00 },
+          { id: "for-03", nome: "Pão de Queijo Canastra (4 un)", desc: "Assados na hora com queijo curado artesanal.", preco: 15.00 },
+          { id: "for-04", nome: "Tostada Brisket ou Caprese", desc: "Pão rústico na chapa com opções carnívora ou vegetariana.", preco: 28.00 }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. ESTADO DO AGENDAMENTO
+       ========================================================================== */
+    const hoje = new Date();
+    const state = {
+      tierId: "exp-90",
+      viewYear: hoje.getFullYear(),
+      viewMonth: hoje.getMonth(),
+      selectedDate: null,
+      selectedSlot: null,
+      selectedEnv: "balcao",
+      planType: "avulsa" // "avulsa" | "pacote"
+    };
+
+    const formatMoney = (v) => "R$ " + v.toFixed(0);
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const toISODate = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+
+    // Inicializa com o próximo dia disponível (não segunda-feira)
+    function findFirstAvailableDate() {
+      const probe = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1);
+      while (probe.getDay() === 1) probe.setDate(probe.getDate() + 1);
+      state.viewYear = probe.getFullYear();
+      state.viewMonth = probe.getMonth();
+      state.selectedDate = toISODate(probe.getFullYear(), probe.getMonth(), probe.getDate());
+    }
+
+    function getTier() {
+      return EXPERIENCIAS.find(e => e.id === state.tierId) || EXPERIENCIAS[1];
+    }
+
+    function getSlotObj() {
+      return HORARIOS_BASE.find(h => h.hora === state.selectedSlot) || null;
+    }
+
+    /* ==========================================================================
+       3. RENDERIZAÇÃO STEP 01, CALENDÁRIO, HORÁRIOS E AMBIENTE
+       ========================================================================== */
+    function renderTiers() {
+      const grid = document.getElementById("tierGrid");
+      grid.innerHTML = EXPERIENCIAS.map(t => `
+        <button type="button" class="tier-card ${t.id === state.tierId ? "active" : ""}" data-tier="${t.id}">
+          <div>
+            <div class="tier-card__top">
+              <span class="tier-duration">${t.duracao}</span>
+              <span class="tier-price">${formatMoney(t.preco)}</span>
+            </div>
+            <div class="tier-title">${t.titulo}</div>
+            <div class="tier-desc">${t.desc}</div>
+          </div>
+          <div class="tier-bottom">
+            <span class="tier-pkg">${formatMoney(t.pkgPreco)} (${t.pkgQtd} visitas/30d)</span>
+            ${t.popular ? `<span class="tier-popular">MAIS ESCOLHIDO</span>` : ""}
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".tier-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tierId = btn.dataset.tier;
+          renderTiers();
+          renderSlots();
+          renderPreSummary();
+        });
+      });
+    }
+
+    function renderCalendar() {
+      const monthNames = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+      document.getElementById("calMonthLabel").textContent = `${monthNames[state.viewMonth]} de ${state.viewYear}`;
+
+      const prevBtn = document.getElementById("calPrev");
+      prevBtn.disabled = state.viewYear === hoje.getFullYear() && state.viewMonth <= hoje.getMonth();
+
+      const firstDay = new Date(state.viewYear, state.viewMonth, 1).getDay();
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+      const todayISO = toISODate(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+      let html = "";
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(state.viewYear, state.viewMonth, d);
+        const iso = toISODate(state.viewYear, state.viewMonth, d);
+        const isPast = iso < todayISO;
+        const isMonday = dateObj.getDay() === 1; // Segunda fechado para torra
+        const isAvailable = !isPast && !isMonday;
+        const isSelected = iso === state.selectedDate;
+
+        html += `
+          <button type="button"
+            class="cal-day ${isAvailable ? "available" : ""} ${isSelected ? "selected" : ""}"
+            data-date="${iso}"
+            ${!isAvailable ? "disabled" : ""}>
+            <span>${d}</span>
+          </button>
+        `;
+      }
+
+      const calGrid = document.getElementById("calGrid");
+      calGrid.innerHTML = html;
+
+      calGrid.querySelectorAll(".cal-day:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedDate = btn.dataset.date;
+          state.selectedSlot = null;
+          renderCalendar();
+          renderSlots();
+          renderFormatAndSummary();
+        });
+      });
+    }
+
+    function getAvailableSlotsForDate(iso) {
+      // Simula variação realista de vagas por dia da semana
+      const parts = iso.split("-").map(Number);
+      const dayOfWeek = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+      if (dayOfWeek === 0) return HORARIOS_BASE.slice(0, 4); // Domingo até 15:30
+      return HORARIOS_BASE;
+    }
+
+    function renderSlots() {
+      const tier = getTier();
+      const slots = getAvailableSlotsForDate(state.selectedDate);
+      document.getElementById("slotsDateTitle").textContent = `Horários Livres em ${state.selectedDate}`;
+      document.getElementById("slotsSubLabel").textContent = `Experiência: ${tier.duracao} (${formatMoney(tier.preco)})`;
+      document.getElementById("vagasPill").textContent = `${slots.length} VAGAS`;
+
+      const grid = document.getElementById("slotsGrid");
+      grid.innerHTML = slots.map(s => `
+        <button type="button" class="slot-btn ${state.selectedSlot === s.hora ? "selected" : ""}" data-slot="${s.hora}">
+          <span>${s.hora}</span>
+          ${s.badge ? `<span class="slot-tag">${s.badge}</span>` : ""}
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".slot-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedSlot = btn.dataset.slot;
+          const slotObj = getSlotObj();
+          if (slotObj && slotObj.exclusivo) {
+            state.selectedEnv = slotObj.exclusivo;
+          }
+          renderSlots();
+          renderFormatAndSummary();
+        });
+      });
+    }
+
+    function renderFormatAndSummary() {
+      const formatBox = document.getElementById("formatBox");
+      const preSummary = document.getElementById("preSummary");
+      if (!state.selectedSlot) {
+        formatBox.style.display = "none";
+        preSummary.style.display = "none";
+        return;
+      }
+
+      formatBox.style.display = "block";
+      preSummary.style.display = "block";
+
+      const slotObj = getSlotObj();
+      const banner = document.getElementById("exclusiveBanner");
+      if (slotObj && slotObj.exclusivo) {
+        banner.style.display = "flex";
+        const envNome = AMBIENTES.find(a => a.id === slotObj.exclusivo).nome;
+        document.getElementById("exclusiveText").textContent =
+          `Horário Exclusivo (${slotObj.badge}) — O horário das ${slotObj.hora} é dedicado exclusivamente ao ambiente: ${envNome}.`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      const formatGrid = document.getElementById("formatGrid");
+      formatGrid.innerHTML = AMBIENTES.map(env => {
+        const disabled = slotObj && slotObj.exclusivo && slotObj.exclusivo !== env.id;
+        const active = state.selectedEnv === env.id;
+        return `
+          <button type="button" class="format-card ${active ? "active" : ""}" data-env="${env.id}" ${disabled ? "disabled" : ""}>
+            <div class="format-card__head">
+              <span><i class="ph ${env.icon}" style="color: var(--accent);"></i> ${env.nome}</span>
+              ${disabled ? `<span class="badge-unavail">INDISPONÍVEL</span>` : ""}
+            </div>
+            <div class="format-card__desc">${env.desc}</div>
+          </button>
+        `;
+      }).join("");
+
+      formatGrid.querySelectorAll(".format-card:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedEnv = btn.dataset.env;
+          renderFormatAndSummary();
+        });
+      });
+
+      renderPreSummary();
+    }
+
+    function renderPreSummary() {
+      if (!state.selectedSlot) return;
+      const tier = getTier();
+      const env = AMBIENTES.find(a => a.id === state.selectedEnv);
+      document.getElementById("summaryPrice").textContent = formatMoney(tier.preco);
+      document.getElementById("summaryDateTime").textContent = `${state.selectedDate} às ${state.selectedSlot}`;
+      document.getElementById("summaryTier").textContent = `${tier.titulo} (${tier.duracao})`;
+      document.getElementById("summaryEnv").textContent = env ? env.nome : "—";
+    }
+
+    document.getElementById("calPrev").addEventListener("click", () => {
+      if (state.viewMonth === 0) {
+        state.viewMonth = 11;
+        state.viewYear -= 1;
+      } else {
+        state.viewMonth -= 1;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById("calNext").addEventListener("click", () => {
+      if (state.viewMonth === 11) {
+        state.viewMonth = 0;
+        state.viewYear += 1;
+      } else {
+        state.viewMonth += 1;
+      }
+      renderCalendar();
+    });
+
+    /* ==========================================================================
+       4. MODAL DE PRÉ-RESERVA (Step 03) + LOCALSTORAGE + WHATSAPP
+       ========================================================================== */
+    const bookingModal = document.getElementById("bookingModal");
+
+    function openBookingModal() {
+      const tier = getTier();
+      const env = AMBIENTES.find(a => a.id === state.selectedEnv);
+      document.getElementById("mDate").textContent = state.selectedDate;
+      document.getElementById("mTime").textContent = `${state.selectedSlot} (${tier.minutos}m)`;
+      document.getElementById("mEnv").textContent = env.nome.split(" (")[0];
+      renderPlanAndPolicy();
+      loadSavedUserData();
+      bookingModal.classList.add("open");
+    }
+
+    function renderPlanAndPolicy() {
+      const tier = getTier();
+      const sinal = (tier.preco * 0.5).toFixed(2).replace(".", ",");
+      const economia = tier.preco * tier.pkgQtd - tier.pkgPreco;
+
+      document.getElementById("mPrice").textContent =
+        state.planType === "avulsa" ? `${formatMoney(tier.preco)} (Avulsa)` : `${formatMoney(tier.pkgPreco)} (Passaporte)`;
+
+      document.getElementById("planGrid").innerHTML = `
+        <button type="button" class="plan-card ${state.planType === "avulsa" ? "active" : ""}" data-plan="avulsa">
+          <div class="plan-card__head">
+            <span>Sessão Avulsa</span>
+            <span>${formatMoney(tier.preco)}</span>
+          </div>
+          <div class="plan-card__sub">Sinal 50% (R$ ${sinal}) + 50% na garagem</div>
+        </button>
+        <button type="button" class="plan-card ${state.planType === "pacote" ? "active" : ""}" data-plan="pacote">
+          <div class="plan-card__head">
+            <span>⭐ Passaporte ${tier.pkgQtd} Visitas</span>
+            <span style="color: var(--emerald);">${formatMoney(tier.pkgPreco)}</span>
+          </div>
+          <div class="plan-card__sub">${tier.pkgQtd} sessões em 30 dias · Economize ${formatMoney(economia)}</div>
+        </button>
+      `;
+
+      document.querySelectorAll(".plan-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.planType = btn.dataset.plan;
+          renderPlanAndPolicy();
+        });
+      });
+
+      const policyBox = document.getElementById("policyBox");
+      if (state.planType === "avulsa") {
+        policyBox.innerHTML = `
+          <strong>Condições de Pagamento &amp; Remarcação (24 Horas)</strong>
+          <ul>
+            <li><strong>Sinal de confirmação (50% via Pix — R$ ${sinal}):</strong> garante seu horário exclusivo na garagem. Os outros 50% são acertados no dia.</li>
+            <li><strong>Remarcação gratuita:</strong> solicite troca de data/horário com mais de 24h de antecedência sem custo.</li>
+            <li><strong>Cancelamento com menos de 24h:</strong> o sinal de reserva não é reembolsado devido à preparação dos grãos e equipe.</li>
+          </ul>
+        `;
+        document.getElementById("submitBtnText").textContent = `Concluir Reserva no WhatsApp (Sinal R$ ${sinal}) →`;
+      } else {
+        policyBox.innerHTML = `
+          <strong>Regras do Passaporte ${tier.pkgQtd} Visitas (Validade 30 Dias)</strong>
+          <ul>
+            <li>Você garante ${tier.pkgQtd} sessões da experiência <strong>${tier.titulo}</strong> com desconto de ${formatMoney(economia)}.</li>
+            <li>O primeiro horário fica reservado agora e os demais podem ser agendados quando quiser dentro de 30 dias.</li>
+          </ul>
+        `;
+        document.getElementById("submitBtnText").textContent = `Concluir Passaporte no WhatsApp (${formatMoney(tier.pkgPreco)}) →`;
+      }
+    }
+
+    function loadSavedUserData() {
+      try {
+        const raw = localStorage.getItem("sm_cafe_user");
+        if (!raw) return;
+        const u = JSON.parse(raw);
+        if (u.name) document.getElementById("guestName").value = u.name;
+        if (u.email) document.getElementById("guestEmail").value = u.email;
+        if (u.people) document.getElementById("guestPeople").value = u.people;
+        if (u.moto) document.getElementById("guestMoto").value = u.moto;
+        if (u.whatsapp) document.getElementById("guestWhatsapp").value = u.whatsapp;
+        document.getElementById("autofillBanner").style.display = "flex";
+      } catch (e) {}
+    }
+
+    document.getElementById("clearSavedUser").addEventListener("click", () => {
+      localStorage.removeItem("sm_cafe_user");
+      document.getElementById("bookingForm").reset();
+      document.getElementById("autofillBanner").style.display = "none";
+    });
+
+    // Máscara de WhatsApp (85) 99999-9999
+    document.getElementById("guestWhatsapp").addEventListener("input", (e) => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+      if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      else if (v.length > 0) v = `(${v}`;
+      e.target.value = v;
+    });
+
+    document.getElementById("btnProceed").addEventListener("click", openBookingModal);
+    document.getElementById("closeBookingModal").addEventListener("click", () => bookingModal.classList.remove("open"));
+    document.getElementById("cancelBookingModal").addEventListener("click", () => bookingModal.classList.remove("open"));
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tier = getTier();
+      const env = AMBIENTES.find(a => a.id === state.selectedEnv);
+      const name = document.getElementById("guestName").value.trim();
+      const email = document.getElementById("guestEmail").value.trim();
+      const people = document.getElementById("guestPeople").value;
+      const moto = document.getElementById("guestMoto").value.trim();
+      const whatsapp = document.getElementById("guestWhatsapp").value.trim();
+      const notes = document.getElementById("guestNotes").value.trim();
+
+      localStorage.setItem("sm_cafe_user", JSON.stringify({ name, email, people, moto, whatsapp }));
+
+      const reservation = {
+        id: "SM-" + Math.floor(1000 + Math.random() * 9000),
+        date: state.selectedDate,
+        time: state.selectedSlot,
+        tier: tier.titulo,
+        duration: tier.duracao,
+        env: env.nome,
+        plan: state.planType === "avulsa" ? `Avulsa (${formatMoney(tier.preco)})` : `Passaporte ${tier.pkgQtd}x (${formatMoney(tier.pkgPreco)})`,
+        people,
+        name
+      };
+
+      const existing = JSON.parse(localStorage.getItem("sm_cafe_bookings") || "[]");
+      existing.unshift(reservation);
+      localStorage.setItem("sm_cafe_bookings", JSON.stringify(existing));
+      updateBookingsCount();
+
+      const msg = [
+        `*NOVA PRÉ-RESERVA · CAFÉ SANTA MÁQUINA* (${reservation.id})`,
+        `• *Experiência:* ${tier.titulo} (${tier.duracao})`,
+        `• *Data & Hora:* ${state.selectedDate} às ${state.selectedSlot}`,
+        `• *Ambiente:* ${env.nome}`,
+        `• *Plano:* ${reservation.plan}`,
+        `• *Visitante:* ${name} (${people})`,
+        moto ? `• *Moto/Clube:* ${moto}` : null,
+        `• *WhatsApp:* ${whatsapp}`,
+        notes ? `• *Preferências:* ${notes}` : null
+      ].filter(Boolean).join("\n");
+
+      bookingModal.classList.remove("open");
+      showToast(`Pré-reserva ${reservation.id} salva! Abrindo WhatsApp...`);
+      window.open(`https://wa.me/558588449780?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    /* ==========================================================================
+       5. MINHAS RESERVAS & BUSCA NO CARDÁPIO
+       ========================================================================== */
+    function updateBookingsCount() {
+      const list = JSON.parse(localStorage.getItem("sm_cafe_bookings") || "[]");
+      document.getElementById("bookingsCount").textContent = list.length;
+    }
+
+    const myBookingsModal = document.getElementById("myBookingsModal");
+    document.getElementById("openMyBookings").addEventListener("click", () => {
+      const list = JSON.parse(localStorage.getItem("sm_cafe_bookings") || "[]");
+      const body = document.getElementById("myBookingsBody");
+      if (!list.length) {
+        body.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 24px 0;">Você ainda não possui reservas registradas neste dispositivo.</p>`;
+      } else {
+        body.innerHTML = list.map((b, idx) => `
+          <div style="padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-subtle);">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; margin-bottom: 4px;">
+              <span>${b.id} · ${b.date} às ${b.time}</span>
+              <span>${b.plan}</span>
+            </div>
+            <strong style="display: block; margin-bottom: 2px;">${b.tier}</strong>
+            <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">${b.env} · ${b.people}</div>
+            <button type="button" onclick="removeBooking(${idx})" style="font-size: 0.75rem; color: var(--oxblood); font-weight: 700;">Cancelar registro local</button>
+          </div>
+        `).join("");
+      }
+      myBookingsModal.classList.add("open");
+    });
+
+    window.removeBooking = (idx) => {
+      const list = JSON.parse(localStorage.getItem("sm_cafe_bookings") || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem("sm_cafe_bookings", JSON.stringify(list));
+      updateBookingsCount();
+      document.getElementById("openMyBookings").click();
+    };
+
+    document.getElementById("closeMyBookings").addEventListener("click", () => myBookingsModal.classList.remove("open"));
+
+    /* ==========================================================================
+       6. CARDÁPIO DA CASA & PREFERÊNCIA NA RESERVA
+       ========================================================================== */
+    const formatBRL = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+
+    document.getElementById("nav-lista").innerHTML = CARDAPIO.map(s =>
+      `<li><a href="#${s.id}">${s.titulo.replace(" &", "")}</a></li>`
+    ).join("");
+
+    document.getElementById("secoes").innerHTML = CARDAPIO.map(s => `
+      <section class="secao" id="${s.id}">
+        <div class="secao__cab">
+          <span class="hero__meta" style="margin-bottom: 4px;">CARDÁPIO SANTA MÁQUINA</span>
+          <h2>${s.titulo} <em>${s.destaque}</em></h2>
+          <p>${s.texto}</p>
+          ${s.videoSrc ? `
+            <div class="secao__video-card">
+              <video src="${s.videoSrc}" autoplay muted loop playsinline></video>
+              <span class="secao__video-label">${s.videoLabel}</span>
+            </div>
+          ` : ""}
+        </div>
+        <div class="itens">
+          ${s.itens.map(it => `
+            <article class="item">
+              <div>
+                <div class="item__nome">
+                  ${it.nome}
+                  ${(it.tags || []).map(t => `<span class="tag ${t}">${t === "casa" ? "Da Casa" : t}</span>`).join("")}
+                </div>
+                <p class="item__desc">${it.desc}</p>
+              </div>
+              <div class="item__right">
+                <span class="item__preco">${formatBRL(it.preco)}</span>
+                <button type="button" class="btn-pref" onclick="addPrefToBooking('${it.nome.replace(/'/g, "\\'")}')">
+                  + Preferência
+                </button>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+    `).join("");
+
+    window.addPrefToBooking = (itemName) => {
+      const notes = document.getElementById("guestNotes");
+      notes.value = notes.value ? `${notes.value}, ${itemName}` : `Gostaria de provar: ${itemName}`;
+      showToast(`"${itemName}" adicionado às preferências da sua reserva!`);
+    };
+
+    // Busca no Cardápio
+    const searchModal = document.getElementById("searchModal");
+    document.getElementById("openSearchBtn").addEventListener("click", () => {
+      searchModal.classList.add("open");
+      renderSearch("");
+      setTimeout(() => document.getElementById("searchInput").focus(), 100);
+    });
+    document.getElementById("closeSearchModal").addEventListener("click", () => searchModal.classList.remove("open"));
+    document.getElementById("searchInput").addEventListener("input", (e) => renderSearch(e.target.value));
+
+    function renderSearch(q) {
+      const term = q.trim().toLowerCase();
+      const all = CARDAPIO.flatMap(s => s.itens);
+      const filtered = term ? all.filter(i => i.nome.toLowerCase().includes(term) || i.desc.toLowerCase().includes(term)) : all.slice(0, 6);
+      document.getElementById("searchResults").innerHTML = filtered.map(it => `
+        <div class="search-item">
+          <div>
+            <strong>${it.nome}</strong>
+            <div style="font-size: 0.78rem; color: var(--muted);">${it.desc}</div>
+          </div>
+          <span style="font-family: var(--font-mono); font-weight: 700;">${formatBRL(it.preco)}</span>
+        </div>
+      `).join("") || `<p style="color: var(--muted);">Nenhum item encontrado.</p>`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    /* ==========================================================================
+       7. INICIALIZAÇÃO, LENIS SMOOTH SCROLL & OBSERVERS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      findFirstAvailableDate();
+      renderTiers();
+      renderCalendar();
+      renderSlots();
+      updateBookingsCount();
+
+      if (typeof Lenis !== "undefined") {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener("click", (e) => {
+            const id = anchor.getAttribute("href");
+            if (id && id.length > 1) {
+              const el = document.querySelector(id);
+              if (el) {
+                e.preventDefault();
+                lenis.scrollTo(el, { offset: -75 });
+              }
+            }
+          });
+        });
+      }
+
+      // Economia de GPU: pausar vídeos fora da viewport
+      const videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        });
+      }, { rootMargin: "120px 0px" });
+
+      document.querySelectorAll("video").forEach(v => videoObserver.observe(v));
+    });
+  </script>
+</body>
+</html>
