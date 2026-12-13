@@ -2608,6 +2608,28 @@
        ========================================================================== */
     const bookingModal = document.getElementById("bookingModal");
 
+    function openModal(el) {
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(el) {
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".modal-overlay").forEach(overlay => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeModal(overlay);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-overlay.open").forEach(closeModal);
+      }
+    });
+
     function openBookingModal() {
       const tier = getTier();
       const env = AMBIENTES.find(a => a.id === state.selectedEnv);
@@ -2616,7 +2638,7 @@
       document.getElementById("mEnv").textContent = env.nome.split(" (")[0];
       renderPlanAndPolicy();
       loadSavedUserData();
-      bookingModal.classList.add("open");
+      openModal(bookingModal);
     }
 
     function renderPlanAndPolicy() {
@@ -2704,8 +2726,8 @@
     });
 
     document.getElementById("btnProceed").addEventListener("click", openBookingModal);
-    document.getElementById("closeBookingModal").addEventListener("click", () => bookingModal.classList.remove("open"));
-    document.getElementById("cancelBookingModal").addEventListener("click", () => bookingModal.classList.remove("open"));
+    document.getElementById("closeBookingModal").addEventListener("click", () => closeModal(bookingModal));
+    document.getElementById("cancelBookingModal").addEventListener("click", () => closeModal(bookingModal));
 
     document.getElementById("bookingForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -2749,7 +2771,7 @@
         notes ? `• *Preferências:* ${notes}` : null
       ].filter(Boolean).join("\n");
 
-      bookingModal.classList.remove("open");
+      closeModal(bookingModal);
       showToast(`Pré-reserva ${reservation.id} salva! Abrindo WhatsApp...`);
       window.open(`https://wa.me/558588449780?text=${encodeURIComponent(msg)}`, "_blank");
     });
@@ -2781,7 +2803,7 @@
           </div>
         `).join("");
       }
-      myBookingsModal.classList.add("open");
+      openModal(myBookingsModal);
     });
 
     window.removeBooking = (idx) => {
@@ -2792,7 +2814,7 @@
       document.getElementById("openMyBookings").click();
     };
 
-    document.getElementById("closeMyBookings").addEventListener("click", () => myBookingsModal.classList.remove("open"));
+    document.getElementById("closeMyBookings").addEventListener("click", () => closeModal(myBookingsModal));
 
     /* ==========================================================================
        6. CARDÁPIO DA CASA & PREFERÊNCIA NA RESERVA
@@ -2847,11 +2869,11 @@
     // Busca no Cardápio
     const searchModal = document.getElementById("searchModal");
     document.getElementById("openSearchBtn").addEventListener("click", () => {
-      searchModal.classList.add("open");
+      openModal(searchModal);
       renderSearch("");
       setTimeout(() => document.getElementById("searchInput").focus(), 100);
     });
-    document.getElementById("closeSearchModal").addEventListener("click", () => searchModal.classList.remove("open"));
+    document.getElementById("closeSearchModal").addEventListener("click", () => closeModal(searchModal));
     document.getElementById("searchInput").addEventListener("input", (e) => renderSearch(e.target.value));
 
     function renderSearch(q) {
